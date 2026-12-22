@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ระบบการเรียนรู้แบบครูนัฐทรย์</title>
+<title>ระบบเรียนรู้สบายๆแบบนัฐทรย์</title>
+<link rel="icon" href="./icon.png">
 <meta name="claude:search" content="หน้าหลักเว็บไซต์รวมบทเรียนและระบบงานของครูช่าง สไตล์ดินเหนียวสีฟ้าอ่อน ครีม และทอง มีเมนูรายวิชา หน้าบทเรียน สื่อ เกม แบบทดสอบ งานวิจัย ช่องค้นหา อากาศ ข่าวประกาศ เมนูยอดนิยม เครื่องมือช่วยเหลือ และทางลัด Teacher website home page, claymorphism learning portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
@@ -40,9 +41,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-a
 
 <style>
 .top{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(330px,390px);gap:20px;align-items:center;padding-block:20px}
-.logo{width:126px;height:142px;padding:9px;border-radius:28px;background:#fff;box-shadow:var(--clay);display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.35;color:var(--soft);overflow:hidden}
+.logo{width:126px;height:142px;padding:10px 6px 0;border-radius:28px;background:linear-gradient(#c3e2fa,#fff3d9);box-shadow:var(--clay);display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.35;color:var(--soft);overflow:hidden}
 .logo:has(img){grid-template:minmax(0,1fr)/minmax(0,1fr);box-shadow:0 8px 20px rgba(64,110,160,.2)}
-.logo img{display:block;width:100%;height:100%;object-fit:contain}
+.logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom}
 .top h1{font-size:clamp(24px,2.9vw,36px);line-height:1.3;font-weight:600}
 .top p{color:var(--soft)}
 .sky{background:linear-gradient(150deg,#a9d5f7,#7fb8ea);border-radius:28px;box-shadow:var(--clay);padding:12px 18px;color:#143459}
@@ -52,12 +53,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-a
 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:6px;text-align:center;font-size:13px;line-height:1.45}
 .days svg{width:26px;height:26px;display:block;margin:2px auto}
 .sky a{text-decoration:underline}
-@media(max-width:900px){.top{grid-template-columns:auto minmax(0,1fr);gap:14px}.sky{grid-column:1/-1}.logo{width:94px;height:108px;padding:7px;border-radius:22px}}
+@media(max-width:900px){.top{grid-template-columns:auto minmax(0,1fr);gap:14px}.sky{grid-column:1/-1}.logo{width:94px;height:108px;padding:8px 5px 0;border-radius:22px}}
 </style>
 <header class="wrap top">
-  <div class="logo" id="logo">ช่องใส่<br>ตราโรงเรียน</div>
+  <div class="logo" id="logo"></div>
   <div>
-    <h1>ระบบการเรียนรู้<span style="white-space:nowrap">แบบครูนัฐทรย์</span></h1>
+    <h1>ระบบเรียนรู้สบายๆ<span style="white-space:nowrap">แบบนัฐทรย์</span></h1>
     <p>โรงเรียนราชประชานุเคราะห์ 54 จังหวัดอำนาจเจริญ</p>
     <p>“เรียนรู้ได้ทุกที่ พัฒนาทุกเวลา”</p>
   </div>
@@ -207,10 +208,10 @@ a.pick{transition:transform .15s}a.pick:hover{transform:translateY(-3px)}
 {
 /* ===== ตั้งค่าเว็บ =====
    เนื้อหาทั้งหมดแก้ใน Google Sheet ไม่ต้องแก้ไฟล์นี้
-   ส่วนที่แก้ตรงนี้มีเพียงรหัส Google Sheet, ตราโรงเรียน และทางลัด */
+   ส่วนที่แก้ตรงนี้มีเพียงรหัส Google Sheet, ภาพครูที่หัวเว็บ และทางลัด */
 const SITE = {
   sheetId: "1peDKB2DA8Vh44T8HQmDZ-aRWzthAWTteJCcn63VL60A",   // รหัส Google Sheet
-  logo: "logo.png",
+  logo: "./teacher.webp",
   /* icon = ที่อยู่โลโก้ของเว็บนั้น หรือชื่อไฟล์โลโก้ในที่เก็บนี้ ถ้าโหลดโลโก้ไม่ได้ จะแสดงตัวย่อแทน */
   shortcuts: [
     { name: "Google Classroom", short: "GC", color: "#bfe5c8", link: "https://classroom.google.com/", icon: "https://ssl.gstatic.com/classroom/ic_product_classroom_144.png" },
@@ -409,7 +410,7 @@ const draw = () => {
   document.querySelectorAll("[data-home]").forEach(e => e.hidden = !!p);
   $("page").hidden = !p;
   document.querySelector(".grid").classList.toggle("sub-on", !!p);
-  document.title = (p ? p.t + " - " : "") + "ระบบการเรียนรู้แบบครูนัฐทรย์";
+  document.title = (p ? p.t + " - " : "") + "ระบบเรียนรู้สบายๆแบบนัฐทรย์";
   if (p) {
     const s = key === "lessons" && n && subjects()[n - 1];
     $("page").innerHTML = `<div class="band" style="--b:${p.b}"><div><h2>${esc(s ? s.name : p.t)}</h2><p>${esc(s ? "บทเรียน Interactive ระดับ " + s.level : p.d)}</p></div><img class="${p.img === "flashlight" ? "photo" : ""}" src="./${s ? "thumbs" : p.img}.webp" alt=""></div>${noteText() ? `<p class="alert">${noteText()}</p>` : ""}${pageBody(key, n)}`;
@@ -418,7 +419,7 @@ const draw = () => {
   document.querySelector("[data-note]").textContent = noteText();
   $("tools").innerHTML = systems().filter(s => s.name !== CLASS_SYS).slice(0, 5).map(t => item(t, 'class="row"', `${ic(t.icon)}<span>${esc(t.name)}</span>${tag(t.dev)}`)).join("");
 };
-$("logo").innerHTML = `<img src="${esc(SITE.logo)}" alt="ตราโรงเรียนราชประชานุเคราะห์ ๕๔ จังหวัดอำนาจเจริญ">`;
+$("logo").innerHTML = `<img src="${esc(SITE.logo)}" alt="ครูนัฐทรย์ยืนกอดอก">`;
 document.querySelectorAll("[data-t]").forEach(e => e.outerHTML = ic(e.dataset.t));
 $("pop").innerHTML = [["games", "socket", "#ece8fb"], ["quizzes", "tape", "#dff3ec"], ["docs", "bits", "#fff0cd"], ["links", "hex", "#fde7e0"]]
   .map(([k, i, b]) => `<a style="--b:${b}" href="#${k}">${ic(i)}${esc(PAGES[k].t)}</a>`).join("");
