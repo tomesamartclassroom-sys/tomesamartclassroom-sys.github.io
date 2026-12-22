@@ -40,7 +40,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-a
 .top p{color:var(--soft)}
 .sky{background:linear-gradient(150deg,#a9d5f7,#7fb8ea);border-radius:28px;box-shadow:var(--clay);padding:12px 18px;color:#143459}
 .now{display:flex;align-items:center;gap:12px}
-.now b{font:500 30px/1.2 Mitr,Loma,sans-serif}
+.now b{flex:none;font:500 30px/1.2 Mitr,Loma,sans-serif}.now b.city{font-size:20px}
 .now svg{width:48px;height:48px}
 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:6px;text-align:center;font-size:13px;line-height:1.45}
 .days svg{width:26px;height:26px;display:block;margin:2px auto}
@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-a
     <p>“เรียนรู้ได้ทุกที่ พัฒนาทุกเวลา”</p>
   </div>
   <section class="sky" aria-label="สภาพอากาศ">
-    <div class="now"><span id="wIcon"></span><b id="wTemp">อำนาจเจริญ</b><span id="wText">กำลังโหลดสภาพอากาศ</span></div>
+    <div class="now"><span id="wIcon"></span><b id="wTemp" class="city">อำนาจเจริญ</b><span id="wText">กำลังโหลดสภาพอากาศ</span></div>
     <div class="days" id="days"></div>
   </section>
 </header>
@@ -92,7 +92,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-a
 .news ul{list-style:none;margin:0;padding:0;flex:1}
 .news li{padding:12px 0;border-top:1px solid var(--line);line-height:1.5}
 .news time{display:block;color:var(--soft);font-size:14px}
-@media(max-width:1080px){.grid{grid-template-columns:240px minmax(0,1fr)}.find{grid-column:2}.side{grid-row:span 3}.hero{min-height:360px}}
+@media(max-width:1080px){.grid{grid-template-columns:240px minmax(0,1fr)}.find{grid-column:2}.side{grid-row:span 3}.hero{min-height:0;aspect-ratio:8/5.4}}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.side,.find{grid-column:1;grid-row:auto}.burger{display:flex}#nav:not(.open){display:none}.side{padding:10px}.hero{min-height:0;aspect-ratio:8/5.4}.say{left:12px;top:12px;padding:7px 14px;font-size:clamp(15px,3.9vw,25px)}}
 </style>
 <main class="wrap">
@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-a
     <!-- เฟือง -->
     <g id="gear" fill="#a8cbea" filter="url(#k)"></g>
     <!-- ครู (ยืนหลังโต๊ะ) -->
-    <image href="img/wave.webp" x="286" y="142" width="268" height="280"/>
+    <image href="./wave.webp" x="286" y="142" width="268" height="280"/>
     <!-- โต๊ะ -->
     <rect x="-30" y="396" width="860" height="180" rx="30" fill="#efcf9f" filter="url(#k)"/>
     <g fill="none" stroke="#dcb47c" stroke-width="4" stroke-linecap="round"><path d="M30 500q120-12 240 0M330 520q130 10 250-4M620 478q80-8 150 2"/></g>
@@ -191,6 +191,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-a
 .cut{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;line-height:1.4;padding:6px 2px;width:100%}
 .cut b{display:grid;place-items:center;width:100%;max-width:74px;height:54px;border-radius:19px;background:var(--c);box-shadow:var(--btn);font:600 15px/1 Mitr,Loma,sans-serif;color:#17365c}
 .cut .tag{margin:0;padding:1px 8px}
+.cut i{font-style:normal}.cut b img{display:none;width:42px;height:42px;object-fit:contain}
+.cut b.has{background:#fff}.cut b.has img{display:block}.cut b.has i{display:none}
 .cut:hover b{filter:brightness(1.05)}
 footer{margin-top:32px;background:linear-gradient(#a9d3f4,#8dc0ea);color:#143459;border-top:8px solid var(--gold)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-block:22px}
@@ -240,7 +242,7 @@ a.pick{transition:transform .15s}a.pick:hover{transform:translateY(-3px)}
 <section class="card cuts" data-home><div class="head"><h2>ทางลัด</h2></div><div id="cuts"></div></section>
 </main>
 
-<footer><div class="wrap"><span class="foot"><img src="img/plug.webp" alt=""><span>เรียนดี มีความสุข สร้างอนาคตที่ดีกว่าไปด้วยกัน</span></span><span style="align-self:center">โรงเรียนราชประชานุเคราะห์ 54 จังหวัดอำนาจเจริญ</span></div></footer>
+<footer><div class="wrap"><span class="foot"><img src="./plug.webp" alt=""><span>เรียนดี มีความสุข สร้างอนาคตที่ดีกว่าไปด้วยกัน</span></span><span style="align-self:center">โรงเรียนราชประชานุเคราะห์ 54 จังหวัดอำนาจเจริญ</span></div></footer>
 
 <dialog class="card" id="box" aria-labelledby="boxT"><h2 id="boxT"></h2><div id="boxB"></div><button class="btn" id="boxX">ปิด</button></dialog>
 
@@ -252,16 +254,17 @@ a.pick{transition:transform .15s}a.pick:hover{transform:translateY(-3px)}
 const SITE = {
   sheetId: "1peDKB2DA8Vh44T8HQmDZ-aRWzthAWTteJCcn63VL60A",   // รหัส Google Sheet
   logo: "logo.png",
+  /* icon = ที่อยู่โลโก้ของเว็บนั้น หรือชื่อไฟล์โลโก้ในที่เก็บนี้ ถ้าโหลดโลโก้ไม่ได้ จะแสดงตัวย่อแทน */
   shortcuts: [
-    { name: "Google Classroom", short: "GC", color: "#bfe5c8", link: "https://classroom.google.com/" },
-    { name: "DLTV ออนไลน์", short: "DLTV", color: "#ffe08e", link: "https://www.dltv.ac.th/" },
-    { name: "OBEC Content Center", short: "OBEC", color: "#f8c4b8", link: "https://contentcenter.obec.go.th/" },
+    { name: "Google Classroom", short: "GC", color: "#bfe5c8", link: "https://classroom.google.com/", icon: "https://www.google.com/s2/favicons?sz=128&domain=classroom.google.com" },
+    { name: "DLTV ออนไลน์", short: "DLTV", color: "#ffe08e", link: "https://www.dltv.ac.th/", icon: "https://www.google.com/s2/favicons?sz=128&domain=www.dltv.ac.th" },
+    { name: "OBEC Content Center", short: "OBEC", color: "#f8c4b8", link: "https://contentcenter.obec.go.th/", icon: "https://www.google.com/s2/favicons?sz=128&domain=contentcenter.obec.go.th" },
     { name: "ห้องสมุดออนไลน์", short: "อ่าน", color: "#bcdcf6", soon: true, link: "" },
-    { name: "ก.ค.ศ.", short: "ก.ค.ศ.", color: "#f3d9a4", link: "https://otepc.go.th/" },
-    { name: "เว็บไซต์ สพฐ.", short: "สพฐ.", color: "#cfe3b8", link: "https://www.obec.go.th/" },
-    { name: "Google", short: "G", color: "#c7dcfa", link: "https://www.google.com/" },
-    { name: "YouTube", short: "YT", color: "#f9c0bd", link: "https://www.youtube.com/" },
-    { name: "Gemini", short: "Gem", color: "#d7cdf5", link: "https://gemini.google.com/" }
+    { name: "ก.ค.ศ.", short: "ก.ค.ศ.", color: "#f3d9a4", link: "https://otepc.go.th/", icon: "logo-otepc.png" },
+    { name: "เว็บไซต์ สพฐ.", short: "สพฐ.", color: "#cfe3b8", link: "https://www.obec.go.th/", icon: "logo-obec.png" },
+    { name: "Google", short: "G", color: "#c7dcfa", link: "https://www.google.com/", icon: "https://www.google.com/s2/favicons?sz=128&domain=www.google.com" },
+    { name: "YouTube", short: "YT", color: "#f9c0bd", link: "https://www.youtube.com/", icon: "https://www.google.com/s2/favicons?sz=128&domain=www.youtube.com" },
+    { name: "Gemini", short: "Gem", color: "#d7cdf5", link: "https://gemini.google.com/", icon: "https://www.google.com/s2/favicons?sz=128&domain=gemini.google.com" }
   ]
 };
 
@@ -396,10 +399,10 @@ const levels = () => [...new Set(subjects().map(s => s.level))];
 const systems = () => rows("ระบบงาน").map(s => { const l = look(s["ชื่อระบบ"]), dev = s["สถานะ"] !== "ใช้งานได้"; return { name: s["ชื่อระบบ"], dev, soon: dev, link: s["ลิงก์"], icon: l[1], color: l[2] }; });
 const tag = dev => `<span class="tag ${dev ? "dev" : "ok"}">${dev ? "กำลังพัฒนา" : "ใช้งานได้"}</span>`;
 const openBtn = (link, label) => web(link) ? `<a class="btn" href="${esc(web(link))}" target="_blank" rel="noopener">${label}</a>` : '<span class="off">ยังไม่มีลิงก์</span>';
-const empty = t => `<div class="card empty"><img src="img/ok_glove.webp" alt=""><h3 style="margin:0">${state === "load" ? "กำลังโหลดข้อมูล" : esc(t)}</h3>${state === "load" ? "" : "<p>ครูจะเพิ่มเนื้อหาในส่วนนี้ภายหลัง</p>"}</div>`;
+const empty = t => `<div class="card empty"><img src="./ok_glove.webp" alt=""><h3 style="margin:0">${state === "load" ? "กำลังโหลดข้อมูล" : esc(t)}</h3>${state === "load" ? "" : "<p>ครูจะเพิ่มเนื้อหาในส่วนนี้ภายหลัง</p>"}</div>`;
 const card = (x, name, label) => `<article class="card">${x["วิชา"] ? `<span class="tag">${esc(x["วิชา"])}</span>` : ""}<h4>${esc(name)}</h4>${x["คำอธิบาย"] ? `<p>${esc(x["คำอธิบาย"])}</p>` : ""}${x["ประเภท"] ? `<span class="note">ประเภท: ${esc(x["ประเภท"])}</span>` : ""}${openBtn(x["ลิงก์"], label)}</article>`;
 const newsLi = n => `<li>${web(n["ลิงก์"]) ? `<a href="${esc(web(n["ลิงก์"]))}" target="_blank" rel="noopener" style="color:var(--blue)">${esc(n["หัวข้อ"])}</a>` : esc(n["หัวข้อ"])}<time>${esc(n["วันที่"])}</time></li>`;
-const cuts = () => SITE.shortcuts.map(s => item(s, `class="cut" style="--c:${s.color}"`, `<b>${esc(s.short)}</b>${esc(s.name)}${s.soon ? '<span class="tag">กำลังพัฒนา</span>' : ""}`)).join("");
+const cuts = () => SITE.shortcuts.map(s => item(s, `class="cut" style="--c:${s.color}"`, `<b>${s.icon ? `<img data-ico src="${esc(s.icon)}" alt="" referrerpolicy="no-referrer">` : ""}<i>${esc(s.short)}</i></b>${esc(s.name)}${s.soon ? '<span class="tag">กำลังพัฒนา</span>' : ""}`)).join("");
 
 const pageBody = (key, n) => {
   const p = PAGES[key];
@@ -429,6 +432,9 @@ const pageBody = (key, n) => {
     <div class="list">${r.map(x => card(p.only ? { ...x, "ประเภท": "" } : x, x[p.name], label).replace("<article", `<article data-s="${esc(x["วิชา"])}"`)).join("")}</div>`;
 };
 
+/* แสดงโลโก้เมื่อโหลดสำเร็จและไม่ใช่รูปลูกโลก 16 พิกเซลที่ใช้แทนเว็บที่ไม่มีไอคอน */
+document.addEventListener("load", e => { if (e.target.matches?.("img[data-ico]") && e.target.naturalWidth > 16) e.target.parentNode.className = "has"; }, true);
+
 /* ===== วาดทั้งหน้า ===== */
 const where = () => { const m = /^#([a-z]+)(?:-(\d+))?$/.exec(location.hash) || []; return PAGES[m[1]] ? [m[1], +m[2] || 0] : ["", 0]; };
 const draw = () => {
@@ -445,7 +451,7 @@ const draw = () => {
   document.title = (p ? p.t + " - " : "") + "ระบบการเรียนรู้แบบครูนัฐทรย์";
   if (p) {
     const s = key === "lessons" && n && subjects()[n - 1];
-    $("page").innerHTML = `<div class="band" style="--b:${p.b}"><div><h2>${esc(s ? s.name : p.t)}</h2><p>${esc(s ? "บทเรียน Interactive ระดับ " + s.level : p.d)}</p></div><img class="${p.img === "flashlight" ? "photo" : ""}" src="img/${s ? "thumbs" : p.img}.webp" alt=""></div>${noteText() ? `<p class="alert">${noteText()}</p>` : ""}${pageBody(key, n)}`;
+    $("page").innerHTML = `<div class="band" style="--b:${p.b}"><div><h2>${esc(s ? s.name : p.t)}</h2><p>${esc(s ? "บทเรียน Interactive ระดับ " + s.level : p.d)}</p></div><img class="${p.img === "flashlight" ? "photo" : ""}" src="./${s ? "thumbs" : p.img}.webp" alt=""></div>${noteText() ? `<p class="alert">${noteText()}</p>` : ""}${pageBody(key, n)}`;
   }
   $("news").innerHTML = rows("ข่าว").slice(0, 3).map(newsLi).join("") || `<li>${state === "load" ? "กำลังโหลดข่าว" : "ยังไม่มีข่าวประกาศ"}</li>`;
   document.querySelector("[data-note]").textContent = noteText();
@@ -505,11 +511,23 @@ const sky = c => c <= 1 ? ["ท้องฟ้าแจ่มใส", sun] : c =
   : c <= 48 ? ["มีหมอก", cloud] : c >= 95 ? ["ฝนฟ้าคะนอง", cloud + rain] : ["มีฝน", cloud + rain];
 const pic = c => `<svg viewBox="0 0 48 48" aria-hidden="true">${sky(c)[1]}</svg>`;
 $("wIcon").innerHTML = pic(2);
-fetch("https://api.open-meteo.com/v1/forecast?latitude=15.86&longitude=104.63&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FBangkok&forecast_days=6")
-  .then(r => { if (!r.ok) throw r.status; return r.json(); })
+/* เก็บผลไว้ 1 ชั่วโมงในเครื่องผู้ชม เพื่อไม่ให้เรียกข้อมูลเกินโควตาฟรี */
+const oldSky = () => { try { return JSON.parse(localStorage.getItem("site-sky")) || {}; } catch { return {}; } };
+const getSky = async () => {
+  const old = oldSky(), age = Date.now() - (old.at || 0);
+  if (old.d && age < 36e5) return old.d;
+  try {
+    const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=15.86&longitude=104.63&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FBangkok&forecast_days=6");
+    if (!r.ok) throw r.status;
+    const d = await r.json();
+    try { localStorage.setItem("site-sky", JSON.stringify({ at: Date.now(), d })); } catch {}
+    return d;
+  } catch (e) { if (old.d && age < 6 * 36e5) return old.d; throw e; }
+};
+getSky()
   .then(d => {
     $("wIcon").innerHTML = pic(d.current.weather_code);
-    $("wTemp").textContent = Math.round(d.current.temperature_2m) + "°C";
+    $("wTemp").className = ""; $("wTemp").textContent = Math.round(d.current.temperature_2m) + "°C";
     $("wText").innerHTML = sky(d.current.weather_code)[0] + '<br><a class="note" style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">ข้อมูล: Open-Meteo</a>';
     $("days").innerHTML = d.daily.time.slice(1).map((t, i) => `<div>${["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."][new Date(t + "T12:00").getDay()]}${pic(d.daily.weather_code[i + 1])}${Math.round(d.daily.temperature_2m_min[i + 1])}–${Math.round(d.daily.temperature_2m_max[i + 1])}°</div>`).join("");
   })
